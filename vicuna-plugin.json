@@ -14,7 +14,7 @@
         ]
       },
       "installHint": "Install the muse CLI, run `muse login` once, then reopen Work.",
-      "installUrl": "https://github.com/anslwy/vicuna-plugin-muse#install-the-cli",
+      "installUrl": "https://github.com/vicuna-app/vicuna-plugin-muse#install-the-cli",
       "usage": {
         "command": "muse",
         "args": [
