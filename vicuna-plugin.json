@@ -1,7 +1,7 @@
 {
   "id": "muse",
   "name": "Muse Harness",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Adds the Muse coding agent as a Work harness, driven over ACP (`muse acp`), with its subscription allowance in Vicuna's Usage view (`muse usage --json`).",
   "harnesses": [
     {
@@ -10,7 +10,8 @@
       "acp": {
         "command": "muse",
         "args": [
-          "acp"
+          "acp",
+          "--trust-workspace"
         ]
       },
       "installHint": "Install the muse CLI, run `muse login` once, then reopen Work.",

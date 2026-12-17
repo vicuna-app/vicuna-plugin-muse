@@ -1,14 +1,19 @@
 # Vicuna plugin: Muse harness
 
 Adds the **Muse** coding agent to [Vicuna](https://github.com/vicuna-app/vicuna) as a Work harness.
-Vicuna runs `muse acp` and talks to it over the [Agent Client Protocol](https://agentclientprotocol.com) (ACP),
+Vicuna runs `muse acp --trust-workspace` and talks to it over the [Agent Client Protocol](https://agentclientprotocol.com) (ACP),
 the same way it drives its built-in ACP harnesses (OpenCode, Antigravity, fx).
+
+`--trust-workspace` is required: muse drops every MCP server, including the ones Vicuna passes in ACP
+`session/new` (its `vicuna-mcp` tools: `ask_user`, `read_session`, `schedule_wakeup`, …), when the workspace
+is untrusted, and says nothing about it over ACP. The flag also makes muse load the workspace's own project
+config (e.g. a repo's `.mcp.json`), so only pick Work folders you trust.
 
 ## Install
 
 1. Install the CLI. See "Install the CLI" below.
 2. In Vicuna: **Settings → Plugins → Explore → Muse Harness → Install** (or paste `vicuna-app/vicuna-plugin-muse`).
-3. Vicuna shows exactly which commands the harness will run (`muse acp`, and `muse usage --json` for the Usage view). Click **Allow and enable**.
+3. Vicuna shows exactly which commands the harness will run (`muse acp --trust-workspace`, and `muse usage --json` for the Usage view). Click **Allow and enable**.
 4. Pick **Muse** in the Work harness picker. Models come from the agent itself.
 5. The Work header's usage meter (and the agents' `usage_status` tool) now has a **Muse** tab with your session and weekly allowance.
 
